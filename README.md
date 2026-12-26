@@ -1,3 +1,5 @@
+> **结合体说明（combo-friend 分支）**：本仓库是上游 [jieapi/AiCode](https://github.com/jieapi/AiCode) 的 fork，计划结合 Sozoro 式远程模式（扫码配对电脑上的 Bridge、手机端审批 / diff），做给朋友用的类 Codex 手机 App；本地模式沿用 AiCode。原项目及本衍生版均遵循 **GPL-3.0** 许可证（见 [LICENSE](LICENSE)），上游版权归原作者所有。本分支已移除上游推广预设，模型供应商需自带 Key（BYOK），不内置任何 Key。
+
 <div align="center">
   <img src="docs/icon.webp" width="112" alt="AiCode" />
   <h1>AiCode</h1>

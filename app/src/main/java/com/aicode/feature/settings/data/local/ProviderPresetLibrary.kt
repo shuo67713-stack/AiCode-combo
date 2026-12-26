@@ -59,7 +59,15 @@ object ProviderPresetLibrary {
         if (refreshAttemptedThisProcess) return@withContext
         refreshAttemptedThisProcess = true
 
-        val fetcher = RepoDataFetcher(context, mirrorProvider = mirrorProvider)
+        // 结合体（combo-friend）：预设只从本 fork 的 combo-friend 分支拉取，
+        // 避免上游 data/providers.json 的推广预设被动态拉回；其余目录（模型/容器）仍走默认源。
+        val fetcher = RepoDataFetcher(
+            context,
+            owner = "shuo67713-stack",
+            repo = "AiCode-combo",
+            branch = "combo-friend",
+            mirrorProvider = mirrorProvider
+        )
         val remoteResult = runCatching { fetcher.fetch(REMOTE_PROVIDERS_PATH) }.getOrNull()
         val remoteContent = when (remoteResult) {
             is RepoDataFetcher.FetchResult.Success -> remoteResult.content
